@@ -1,4 +1,12 @@
-# 我的 CTF 笔记
+---
+layout: home
+title: CTF 
+---
 
-
+# CTF记录
 ## 文章列表
+<ul>
+{% for post in site.posts %}
+<li><a href=" ">{{ post.title }}</a ></li>
+{% endfor %}
+</ul>
