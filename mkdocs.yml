@@ -1,0 +1,5 @@
+site_name: CTF 记录
+theme:
+  name: material
+nav:
+  - 首页: index.md
