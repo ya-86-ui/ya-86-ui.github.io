@@ -44,6 +44,45 @@ nav:
       - Reverse 逆向工程:
           - 1. 入门逆向: reverse-1.md
   - CTFHub 平台:
+      - 信息泄露:
+          - 1. 目录遍历: info-1.md
+          - 2. PHPINFO: info-2.md
+          - 3. 备份文件下载: info-3.md
+          - 4. Git 泄露: info-4.md
+          - 5. SVN 泄露: info-5.md
+          - 6. HG 泄露: info-6.md
+      - 密码口令:
+          - 1. 弱口令: pwd-1.md
+          - 2. 默认口令: pwd-2.md
+      - SQL 注入:
+          - 1. 整型注入: sqli-1.md
+          - 2. 字符型注入: sqli-2.md
+          - 3. 报错注入: sqli-3.md
+          - 4. 布尔盲注: sqli-4.md
+          - 5. 时间盲注: sqli-5.md
+          - 6. MySQL 结构: sqli-6.md
+          - 7. Cookie 注入: sqli-7.md
+          - 8. UA 注入: sqli-8.md
+          - 9. Refer 注入: sqli-9.md
+          - 10. 过滤空格绕过: sqli-10.md
+      - XSS 跨站脚本:
+          - 1. 反射型 XSS: xss-1.md
+          - 2. 存储型 XSS: xss-2.md
+          - 3. DOM 反射: xss-3.md
+          - 4. 过滤空格绕过: xss-4.md
+          - 5. 过滤关键词绕过: xss-5.md
+      - 文件上传:
+          - 1. 无验证: upload-1.md
+      - RCE 远程代码执行:
+          - 1. eval 执行: rce-1.md
+          - 2. 文件包含: rce-2.md
+          - 3. php://input: rce-3.md
+          - 4. 读取源代码: rce-4.md
+      - SSRF 服务端请求伪造:
+          - 1. 内网访问: ssrf-1.md
+          - 2. 伪协议读取文件: ssrf-2.md
+          - 3. URL Bypass: ssrf-3.md
+          - 4. 数字 IP Bypass: ssrf-4.md
       - HTTP 协议:
           - 1. 请求方式: http-1.md
       - 数据库类流量:
