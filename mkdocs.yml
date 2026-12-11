@@ -5,48 +5,50 @@ theme:
   name: material
 nav:
   - 首页: index.md
-  - Crypto 密码学:
-      - 1. 把猪困在猪圈里: crypto-1.md
-      - 2. 变量1: crypto-2.md
-      - 3. /.-: crypto-3.md
-      - 4. 聪明的小羊: crypto-4.md
-      - 5. ok: crypto-5.md
-      - 6. [+-<>]: crypto-6.md
-      - 7. 散乱的密文: crypto-7.md
-      - 8. .!?: crypto-8.md
-  - WEB 网络安全:
-      - 1. 备份是个好习惯: web-1.md
-      - 2. 本地管理员: web-2.md
-      - 3. game1: web-3.md
-      - 4. 源代码: web-4.md
-      - 5. 网站被黑: web-5.md
-      - 6. bp: web-6.md
-      - 7. 好像需要密码: web-7.md
-      - 8. eval: web-8.md
-      - 9. 各种绕过哟: web-9.md
-      - 10. 成绩查询: web-10.md
-      - 11. 文件包含: web-11.md
-      - 12. 滑稽: web-12.md
-      - 13. 计算器: web-13.md
-      - 14. alert: web-14.md
-      - 15. 你必须让他停下: web-15.md
-      - 16. 头等舱: web-16.md
-      - 17. GET: web-17.md
-      - 18. POST: web-18.md
-      - 19. source: web-19.md
-      - 20. 矛盾: web-20.md
-  - MISC 杂项:
-      - 1. 签到题: misc-1.md
-      - 2. 这是一张单纯的图片: misc-2.md
-      - 3. linux: misc-3.md
-      - 4. 富强民主: misc-4.md
-  - Reverse 逆向工程:
-      - 1. 入门逆向: reverse-1.md
-  - HTTP 协议:
-      - 1. 请求方式: http-1.md
-  - 数据库类流量:
-      - 1. MySQL 流量: database-1.md
-      - 2. Redis 流量: database-2.md
-      - 3. MongoDB 流量: database-3.md
-  - ICMP:
-      - 1. Data（ICMP 数据段）: icmp-1.md
+  - Bugku 平台:
+      - Crypto 密码学:
+          - 1. 把猪困在猪圈里: crypto-1.md
+          - 2. 变量1: crypto-2.md
+          - 3. /.-: crypto-3.md
+          - 4. 聪明的小羊: crypto-4.md
+          - 5. ok: crypto-5.md
+          - 6. [+-<>]: crypto-6.md
+          - 7. 散乱的密文: crypto-7.md
+          - 8. .!?: crypto-8.md
+      - WEB 网络安全:
+          - 1. 备份是个好习惯: web-1.md
+          - 2. 本地管理员: web-2.md
+          - 3. game1: web-3.md
+          - 4. 源代码: web-4.md
+          - 5. 网站被黑: web-5.md
+          - 6. bp: web-6.md
+          - 7. 好像需要密码: web-7.md
+          - 8. eval: web-8.md
+          - 9. 各种绕过哟: web-9.md
+          - 10. 成绩查询: web-10.md
+          - 11. 文件包含: web-11.md
+          - 12. 滑稽: web-12.md
+          - 13. 计算器: web-13.md
+          - 14. alert: web-14.md
+          - 15. 你必须让他停下: web-15.md
+          - 16. 头等舱: web-16.md
+          - 17. GET: web-17.md
+          - 18. POST: web-18.md
+          - 19. source: web-19.md
+          - 20. 矛盾: web-20.md
+      - MISC 杂项:
+          - 1. 签到题: misc-1.md
+          - 2. 这是一张单纯的图片: misc-2.md
+          - 3. linux: misc-3.md
+          - 4. 富强民主: misc-4.md
+      - Reverse 逆向工程:
+          - 1. 入门逆向: reverse-1.md
+  - CTFHub 平台:
+      - HTTP 协议:
+          - 1. 请求方式: http-1.md
+      - 数据库类流量:
+          - 1. MySQL 流量: database-1.md
+          - 2. Redis 流量: database-2.md
+          - 3. MongoDB 流量: database-3.md
+      - ICMP:
+          - 1. Data（ICMP 数据段）: icmp-1.md
