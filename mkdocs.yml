@@ -83,6 +83,7 @@ nav:
           - 2. 伪协议读取文件: ssrf-2.md
           - 3. URL Bypass: ssrf-3.md
           - 4. 数字 IP Bypass: ssrf-4.md
+          - 5. 端口扫描: ssrf-5.md
       - HTTP 协议:
           - 1. 请求方式: http-1.md
       - 数据库类流量:
