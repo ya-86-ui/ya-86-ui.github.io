@@ -125,6 +125,7 @@
 | 2. 伪协议读取文件 | SSRF 服务端请求伪造 | 待补 | [查看](ssrf-2.md) |
 | 3. URL Bypass | SSRF 服务端请求伪造 | 待补 | [查看](ssrf-3.md) |
 | 4. 数字 IP Bypass | SSRF 服务端请求伪造 | 待补 | [查看](ssrf-4.md) |
+| 5. 端口扫描 | SSRF 服务端请求伪造 | 待补 | [查看](ssrf-5.md) |
 
 ### HTTP 协议
 
