@@ -1,3 +1,4 @@
+https://github.com/ya-86-ui/ya-86-ui.github.io/edit/main/docs/index.md
 # CTF Writeup 记录
 
 > 本页收录近期 CTF 已解题目，按平台（Bugku / CTFHub）与方向分类。每题独立成页；flag 与题目专属细节以本人做题记录为准，暂留空待补。
@@ -126,6 +127,12 @@
 | 3. URL Bypass | SSRF 服务端请求伪造 | 待补 | [查看](ssrf-3.md) |
 | 4. 数字 IP Bypass | SSRF 服务端请求伪造 | 待补 | [查看](ssrf-4.md) |
 | 5. 端口扫描 | SSRF 服务端请求伪造 | 待补 | [查看](ssrf-5.md) |
+
+### PHP 代码审计
+
+| 题目 | 方向 | 难度 | 链接 |
+| --- | --- | --- | --- |
+| 1. Baby PHP | PHP 代码审计 | 待补 | [查看](php-1.md) |
 
 ### HTTP 协议
 
