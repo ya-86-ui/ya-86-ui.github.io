@@ -1,4 +1,3 @@
-https://github.com/ya-86-ui/ya-86-ui.github.io/edit/main/docs/index.md
 # CTF Writeup 记录
 
 > 本页收录近期 CTF 已解题目，按平台（Bugku / CTFHub）与方向分类。每题独立成页；flag 与题目专属细节以本人做题记录为准，暂留空待补。
@@ -66,10 +65,13 @@ https://github.com/ya-86-ui/ya-86-ui.github.io/edit/main/docs/index.md
 | --- | --- | --- | --- |
 | 1. 目录遍历 | 信息泄露 | 待补 | [查看](info-1.md) |
 | 2. PHPINFO | 信息泄露 | 待补 | [查看](info-2.md) |
-| 3. 备份文件下载 | 信息泄露 | 待补 | [查看](info-3.md) |
-| 4. Git 泄露 | 信息泄露 | 待补 | [查看](info-4.md) |
-| 5. SVN 泄露 | 信息泄露 | 待补 | [查看](info-5.md) |
-| 6. HG 泄露 | 信息泄露 | 待补 | [查看](info-6.md) |
+| 3. 备份文件下载 - 网站源码 | 信息泄露 | 待补 | [查看](info-3-1.md) |
+| 4. 备份文件下载 - bak 文件 | 信息泄露 | 待补 | [查看](info-3-2.md) |
+| 5. 备份文件下载 - vim 缓存 | 信息泄露 | 待补 | [查看](info-3-3.md) |
+| 6. 备份文件下载 - .DS_Store | 信息泄露 | 待补 | [查看](info-3-4.md) |
+| 7. Git 泄露 | 信息泄露 | 待补 | [查看](info-4.md) |
+| 8. SVN 泄露 | 信息泄露 | 待补 | [查看](info-5.md) |
+| 9. HG 泄露 | 信息泄露 | 待补 | [查看](info-6.md) |
 
 ### 密码口令
 
