@@ -47,7 +47,11 @@ nav:
       - 信息泄露:
           - 1. 目录遍历: info-1.md
           - 2. PHPINFO: info-2.md
-          - 3. 备份文件下载: info-3.md
+          - 3. 备份文件下载:
+              - 网站源码: info-3-1.md
+              - bak 文件: info-3-2.md
+              - vim 缓存: info-3-3.md
+              - .DS_Store: info-3-4.md
           - 4. Git 泄露: info-4.md
           - 5. SVN 泄露: info-5.md
           - 6. HG 泄露: info-6.md
