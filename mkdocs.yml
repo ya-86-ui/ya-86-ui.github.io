@@ -82,6 +82,7 @@ nav:
           - 2. 文件包含: rce-2.md
           - 3. php://input: rce-3.md
           - 4. 读取源代码: rce-4.md
+          - 5. LD_PRELOAD 绕过禁用函数: rce-5.md
       - SSRF 服务端请求伪造:
           - 1. 内网访问: ssrf-1.md
           - 2. 伪协议读取文件: ssrf-2.md
