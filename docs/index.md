@@ -130,6 +130,7 @@
 | 3. URL Bypass | SSRF 服务端请求伪造 | 待补 | [查看](ssrf-3.md) |
 | 4. 数字 IP Bypass | SSRF 服务端请求伪造 | 待补 | [查看](ssrf-4.md) |
 | 5. 端口扫描 | SSRF 服务端请求伪造 | 待补 | [查看](ssrf-5.md) |
+| 6. POST 请求 | SSRF 服务端请求伪造 | 待补 | [查看](ssrf-6.md) |
 
 ### PHP 代码审计
 
