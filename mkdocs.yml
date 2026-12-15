@@ -101,6 +101,7 @@ nav:
           - 1. Baby PHP: php-1.md
       - HTTP 协议:
           - 1. 请求方式: http-1.md
+          - 2. Cookie 欺骗: http-2.md
       - 数据库类流量:
           - 1. MySQL 流量: database-1.md
           - 2. Redis 流量: database-2.md
