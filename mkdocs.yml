@@ -86,6 +86,8 @@ nav:
           - 5. LD_PRELOAD 绕过禁用函数: rce-5.md
       - 命令注入:
           - 1. 无过滤: cmd-1.md
+      - 文件包含:
+          - 1. 远程包含（RFI）: file-1.md
       - SSRF 服务端请求伪造:
           - 1. 内网访问: ssrf-1.md
           - 2. 伪协议读取文件: ssrf-2.md
