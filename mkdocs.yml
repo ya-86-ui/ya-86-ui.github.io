@@ -78,6 +78,7 @@ nav:
       - 文件上传:
           - 1. 无验证: upload-1.md
           - 2. 前端验证: upload-2.md
+          - 3. 双写绕过: upload-3.md
       - RCE 远程代码执行:
           - 1. eval 执行: rce-1.md
           - 2. 文件包含: rce-2.md
