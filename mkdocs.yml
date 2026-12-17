@@ -119,3 +119,4 @@ nav:
           - 1. 反射型 XSS（get）: pk-xss-1.md
           - 2. 反射型 XSS（post）: pk-xss-2.md
           - 3. 存储型 XSS: pk-xss-3.md
+          - 4. DOM 型 XSS: pk-xss-4.md
