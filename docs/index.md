@@ -193,3 +193,4 @@
 | 1. 反射型 XSS（get） | XSS | 待补 | [查看](pk-xss-1.md) |
 | 2. 反射型 XSS（post） | XSS | 待补 | [查看](pk-xss-2.md) |
 | 3. 存储型 XSS | XSS | 待补 | [查看](pk-xss-3.md) |
+| 4. DOM 型 XSS | XSS | 待补 | [查看](pk-xss-4.md) |
