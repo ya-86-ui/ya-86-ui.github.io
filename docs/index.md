@@ -185,3 +185,10 @@
 | 2. 验证码绕过（on server） | 暴力破解 | 待补 | [查看](pk-bf-2.md) |
 | 3. 验证码绕过（on client） | 暴力破解 | 待补 | [查看](pk-bf-3.md) |
 | 4. token 防爆破 | 暴力破解 | 待补 | [查看](pk-bf-4.md) |
+
+### Cross-Site Scripting
+
+| 题目 | 方向 | 难度 | 链接 |
+| --- | --- | --- | --- |
+| 1. 反射型 XSS（get） | XSS | 待补 | [查看](pk-xss-1.md) |
+| 2. 反射型 XSS（post） | XSS | 待补 | [查看](pk-xss-2.md) |
