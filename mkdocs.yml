@@ -114,3 +114,4 @@ nav:
           - 1. 基于表单的暴力破解: pk-bf-1.md
           - 2. 验证码绕过（on server）: pk-bf-2.md
           - 3. 验证码绕过（on client）: pk-bf-3.md
+          - 4. token 防爆破: pk-bf-4.md
