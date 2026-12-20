@@ -198,3 +198,4 @@
 | 6. XSS 盲打（存储型·后台触发） | XSS | 待补 | [查看](pk-xss-6.md) |
 | 7. XSS 之过滤（黑名单绕过） | XSS | 待补 | [查看](pk-xss-7.md) |
 | 8. htmlspecialchars 绕过（单引号闭合属性） | XSS | 待补 | [查看](pk-xss-8.md) |
+| 9. xss 之 href 输出（javascript 伪协议） | XSS | 待补 | [查看](pk-xss-9.md) |
