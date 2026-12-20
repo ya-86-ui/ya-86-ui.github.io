@@ -1,73 +1,109 @@
 # DOM 型 XSS
 
-- **原理**：页面 JS 从输入框（或 URL）读出数据，用 `innerHTML` 拼进页面，未做转义，浏览器把输入当成 HTML 解析执行。payload 不经过服务器，全程在浏览器端完成，服务端毫不知情。
-- **条件**：存在 Source（数据入口，如输入框、`location.hash`）和危险 Sink（如 `innerHTML`、`eval`），两者之间无防护。
+- **原理**：前端 JS 从 URL（或输入框）读出数据，用 `innerHTML` 拼进页面，未做转义，浏览器把输入当成 HTML 解析执行。payload 不发给后端，是前端自己拼 HTML 造成的漏洞。
+- **条件**：存在 Source（数据入口，如 `location.search`、`location.hash`、输入框）和危险 Sink（如 `innerHTML`、`eval`），两者之间无过滤或转义。
 - **适用场景**：前端 JS 动态拼接链接、提示文本、卡片内容；与反射型（URL 参数经服务器反射）、存储型（payload 入库）并列，是第三类 XSS。
 
 ## 题目信息
 
 - **分类**：Pikachu → Cross-Site Scripting → DOM 型 XSS
-- **题目位置**：`vul/xss/xss_dom.php`（本地 Pikachu 环境）
-- **目标**：在输入框注入事件属性，点链接触发 `alert(1)`，证明存在 DOM 型 XSS。
+- **题目位置**：`vul/dom/domxss.php`（本地 Pikachu 环境）
+- **目标**：构造带 payload 的 URL，页面渲染后触发 `alert('xss')`，证明存在 DOM 型 XSS。
 
-## 漏洞原理：浏览器自己拼出来的漏洞
+## 源码逐行解析
 
-DOM 型 XSS 的数据流：
+本关核心就四行 JS：
 
+```javascript
+var str = window.location.search;
+var txss = decodeURIComponent(str.split("text=")[1]);
+var xss = txss.replace(/\+/g, ' ');
+document.getElementById("dom").innerHTML = "<a href='"+xss+"'>就让往事都随风,都随风吧</a>";
 ```
-输入框 → JS 读取（Source）→ innerHTML 拼进 <a href='...'>（Sink）→ 浏览器解析执行
-```
 
-关键概念：
+逐行拆开：
 
-- **DOM**：浏览器把 HTML 源码解析成一棵可被 JS 操作的对象树；HTML 是死说明书，DOM 是搭好的活模型。
-- **Source / Sink**：Source 是数据入口（输入框、`location.hash`），Sink 是危险出口（`innerHTML`、`eval`）；两者之间无防护即为 DOM 型漏洞。
-- **反射 / 存储 / DOM 的区别**：反射型 payload 在 URL 参数、经服务器反射；存储型 payload 存进数据库；DOM 型全程发生在浏览器，服务端收不到 payload。
-
-## 解题步骤
-
-### 1. 扔探针，看落点
-
-输入普通文字 `123456`（别用特殊符号），点「click me」。F12 → Elements（元素）→ Ctrl+F 搜 `123456`，看到落点：
+1. `window.location.search` 取 URL 问号后面那一串。访问 `?text=abc` 时，`str` 就是 `text=abc`。
+2. `str.split("text=")[1]` 以 `text=` 切开取后面一段，即我们传入的内容；`decodeURIComponent` 做 URL 解码，编码过的字符在这里还原。
+3. `txss.replace(/\+/g, ' ')` 只做一件事：把所有 `+` 换成空格。**其余符号（单引号、`<`、`>`）全都不删除、不转义，原样保留。**
+4. 最后一行是漏洞点：`innerHTML` 会把内容当 HTML 解析而非纯文本。拼接结构是——
 
 ```html
-<a href='123456'>what do you see?</a>
+<a href='固定前缀' + 我们可控的xss + '>就让往事都随风,都随风吧</a>
 ```
 
-结论：输入被塞进 `<a>` 标签的 `href` 属性里，且被单引号包着——不是两个标签中间。这决定了 payload 写法：先闭合引号、再加事件属性，而不是直接插 `<script>`。
-
-> 坑：一开始搜 `click` 找到的是页面自带的按钮 `<input onclick="domxss()">`，那是触发漏洞函数的按钮，跟输入无关。要搜自己输入的内容。
-
-### 2. 构造 payload
-
-目标是让输入逃出 `href`，变成能执行代码的事件属性：
+也就是：
 
 ```html
-' onclick='alert(1)
+<a href='【我们输入的内容】'>就让往事都随风,都随风吧</a>
 ```
 
-拼进去后真实 HTML 变成：
+我们可控的内容被夹在 `href=' '` 这对单引号中间。
+
+## 漏洞原理
+
+HTML 规则：浏览器读到 `'` 就认为 `href` 属性值结束。所以主动输入一个 `'` 提前关闭属性，再自己追加新属性（如 `onclick`），就能让输入从「属性值」变成「属性代码」。
+
+### payload 一：onclick 点击触发
+
+```
+' onclick="alert('xss')">
+```
+
+拼进去后的真实 HTML：
 
 ```html
-<a href='' onclick='alert(1)'>what do you see?</a>
+<a href='' onclick="alert('xss')">就让往事都随风,都随风吧</a>
 ```
 
-拆解：开头 `'` 闭合 `href` → 空格 → `onclick='alert(1)'` 成为真事件 → 末尾页面自带的 `'` 把 `onclick` 的值补全。
+分步拆解：
 
-### 3. 触发
+1. 模板自带 `href='`；
+2. 我们的第一个 `'` 让浏览器认为 `href` 结束，`href` 值变空；
+3. 接着 `onclick="alert('xss')"` 是一个全新的 HTML 属性，点击 `a` 标签即执行 `alert('xss')`；
+4. 末尾 `>` 收掉 `<a>` 标签头；
+5. 页面自带文字与 `</a>` 正常闭合。
 
-填入 payload → 点「click me」生成链接 → 再点生成的「what do you see?」链接 → 弹出 `1`。
+访问示例：
 
-## 踩坑记录
+```
+http://127.0.0.1/pikachu/vul/dom/domxss.php?text=' onclick="alert('xss')">
+```
 
-1. **缺开头的闭合引号**：写成 `onclick='alert(1)'` 少了最前面的 `'`，`onclick` 留在 `href` 里被当地址，点链接跳到 404。开头必须有 `'` 关掉 `href`。判断技巧：点链接跳 404、地址栏出现 `xss/ onclick`，就是没闭合的典型信号。
-2. **中文全角引号**：输入法打出的 `' '` 浏览器不认，必须英文半角 `'`。
-3. **onclick 要点才触发**：光生成链接不会弹窗，必须点那个链接。用 `onerror` 型则加载即触发，但本题闭合属性后用 `onclick` 最直接。
-4. **DOM 型不用 Burp**：payload 不发给服务器，抓包抓不到，直接在输入框输即可。
+打开页面点那段文字，弹窗出现即成功。
+
+### payload 二：img 标签悬浮触发
+
+```
+'><img src="#" onmouseover="alert('xss')">
+```
+
+拼接结果：
+
+```html
+<a href=''><img src="#" onmouseover="alert('xss')">'>就让往事都随风,都随风吧</a>
+```
+
+分步拆解：
+
+1. `'` 闭合 `href` 的单引号；
+2. `>` 把 `<a href=''>` 这个标签头闭合；
+3. `<img ...>` 新建一个图片标签，`onmouseover` 表示鼠标移上去就执行弹窗；
+4. `src="#"` 是无效地址，图片加载失败无妨，事件照样生效。
+
+这个不用点击，鼠标悬停就弹。
 
 ## 验证标准
 
-弹窗出现 = `alert(1)` 被执行 = 漏洞成立。CTF 用弹窗证明能执行代码，实战中同样位置可换成窃取 Cookie、打后台等。
+页面弹出写着 `xss` 的提示框，代表 JS 被浏览器执行，DOM 型 XSS 利用成功。
+
+## 踩坑记录
+
+1. **分清 JS 引号和 HTML 引号**：`replace(/\+/g, ' ')` 里的单引号只是 JS 字符串标记，不是包裹 `href` 的那个单引号，与攻击用的 `'` 无关。
+2. **看清属性是单引号还是双引号包裹**：代码是 `href='`，就用 `'` 闭合；若是 `href="`，必须改用 `"`。
+3. **这是 DOM 型**：数据只在浏览器里被 JS 读取拼接，不发给服务器。抓包看后端返回的原始源码，里面本来就没有 payload，是浏览器后续拼出来的。
+4. **只过滤了 `+`**：本题 `replace` 只处理 `+` 号，所以单引号、尖括号可直接用；若目标另有过滤，payload 需相应变形。
+5. **中文全角引号无效**：输入法打出的 `' '` 浏览器不认，必须英文半角 `'`。
 
 ## 修复思路
 
