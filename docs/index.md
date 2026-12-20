@@ -195,3 +195,4 @@
 | 3. 存储型 XSS | XSS | 待补 | [查看](pk-xss-3.md) |
 | 4. DOM 型 XSS-X（URL 传参） | XSS | 待补 | [查看](pk-xss-4.md) |
 | 5. DOM 型 XSS（输入框 + click me!） | XSS | 待补 | [查看](pk-xss-5.md) |
+| 6. XSS 盲打（存储型·后台触发） | XSS | 待补 | [查看](pk-xss-6.md) |
