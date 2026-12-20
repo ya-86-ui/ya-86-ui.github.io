@@ -1,13 +1,14 @@
-# DOM 型 XSS
+# DOM 型 XSS-X（URL 传参）
 
-- **原理**：前端 JS 从 URL（或输入框）读出数据，用 `innerHTML` 拼进页面，未做转义，浏览器把输入当成 HTML 解析执行。payload 不发给后端，是前端自己拼 HTML 造成的漏洞。
-- **条件**：存在 Source（数据入口，如 `location.search`、`location.hash`、输入框）和危险 Sink（如 `innerHTML`、`eval`），两者之间无过滤或转义。
+- **原理**：前端 JS 从 URL 参数读出数据，用 `innerHTML` 拼进页面，未做转义，浏览器把输入当成 HTML 解析执行。payload 不发给后端，是前端自己拼 HTML 造成的漏洞。
+- **条件**：存在 Source（数据入口 `location.search`）和危险 Sink（`innerHTML` 字符串拼接），两者之间无过滤或转义。
 - **适用场景**：前端 JS 动态拼接链接、提示文本、卡片内容；与反射型（URL 参数经服务器反射）、存储型（payload 入库）并列，是第三类 XSS。
 
 ## 题目信息
 
-- **分类**：Pikachu → Cross-Site Scripting → DOM 型 XSS
-- **题目位置**：`vul/dom/domxss.php`（本地 Pikachu 环境）
+- **分类**：Pikachu → Cross-Site Scripting → DOM 型 XSS-X
+- **页面**：XSS 分组里从 URL `?text=` 取参数、显示「就让往事都随风」的那一题；输入框 + `click me!` 版本见 [pk-xss-5](pk-xss-5.md)
+- **题目位置**：`vul/dom/domxss.php`（本人本地 Pikachu 环境路径）
 - **目标**：构造带 payload 的 URL，页面渲染后触发 `alert('xss')`，证明存在 DOM 型 XSS。
 
 ## 源码逐行解析
