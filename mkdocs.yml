@@ -122,3 +122,4 @@ nav:
           - 4. DOM 型 XSS-X（URL 传参）: pk-xss-4.md
           - 5. DOM 型 XSS（输入框 + click me!）: pk-xss-5.md
           - 6. XSS 盲打（存储型·后台触发）: pk-xss-6.md
+          - 7. XSS 之过滤（黑名单绕过）: pk-xss-7.md
