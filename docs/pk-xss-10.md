@@ -129,14 +129,15 @@ $ms=''+alert(1)+'';
 
 ## 修复方案
 
-1. **用 JS 专用编码**：把数据作为字符串输出时用 `json_encode($data, JSON_UNESCAPED_UNICODE)`，它自带引号并转义引号、反斜杠、换行，天然合法：
-
-```js
-var ms = <?php echo json_encode($userInput, JSON_UNESCAPED_UNICODE); ?>;
-```
-
+1. **用 JS 专用编码**：把数据作为字符串输出时用 `json_encode($data, JSON_UNESCAPED_UNICODE)`，它自带引号并转义引号、反斜杠、换行，天然合法。
 2. **别把用户数据内联进脚本**：改成 `<div id="fromjs" data-ms="...">` 存放数据，再由 JS 用 `.dataset.ms` 读取，配合 `htmlspecialchars(..., ENT_QUOTES)` 输出属性值。
 3. **全站层面**：设置 `Content-Security-Policy` 禁止内联脚本（`script-src 'self'`），并给 Cookie 加 `HttpOnly`。
 4. **不要依赖黑名单**：过滤 `script`、`alert` 关键字挡不住编码、拼接、大小写变形。
+
+第一条的实际写法：
+
+```php
+var ms = <?php echo json_encode($userInput, JSON_UNESCAPED_UNICODE); ?>;
+```
 
 - **Flag**：`________`
