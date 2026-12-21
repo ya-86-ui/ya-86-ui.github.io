@@ -126,3 +126,5 @@ nav:
           - 8. htmlspecialchars 绕过（单引号闭合属性）: pk-xss-8.md
           - 9. xss 之 href 输出（javascript 伪协议）: pk-xss-9.md
           - 10. js 输出（内联脚本字符串注入）: pk-xss-10.md
+      - CSRF:
+          - 1. CSRF（get）: pk-csrf-1.md
