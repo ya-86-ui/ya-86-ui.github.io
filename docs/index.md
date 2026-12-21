@@ -200,3 +200,9 @@
 | 8. htmlspecialchars 绕过（单引号闭合属性） | XSS | 待补 | [查看](pk-xss-8.md) |
 | 9. xss 之 href 输出（javascript 伪协议） | XSS | 待补 | [查看](pk-xss-9.md) |
 | 10. js 输出（内联脚本字符串注入） | XSS | 待补 | [查看](pk-xss-10.md) |
+
+### CSRF
+
+| 题目 | 方向 | 难度 | 链接 |
+| --- | --- | --- | --- |
+| 1. CSRF（get） | CSRF | 待补 | [查看](pk-csrf-1.md) |
