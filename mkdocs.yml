@@ -129,5 +129,3 @@ nav:
       - CSRF:
           - 1. CSRF（get）: pk-csrf-1.md
           - 2. CSRF（post）: pk-csrf-2.md
-          - 2. CSRF（post）: pk-csrf-2.md
-          - 2. CSRF（post）: pk-csrf-2.md
