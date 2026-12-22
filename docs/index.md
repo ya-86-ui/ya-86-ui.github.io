@@ -206,3 +206,6 @@
 | 题目 | 方向 | 难度 | 链接 |
 | --- | --- | --- | --- |
 | 1. CSRF（get） | CSRF | 待补 | [查看](pk-csrf-1.md) |
+| 2. CSRF（post） | CSRF | 待补 | [查看](pk-csrf-2.md) |
+| 2. CSRF（post） | CSRF | 待补 | [查看](pk-csrf-2.md) |
+| 2. CSRF（post） | CSRF | 待补 | [查看](pk-csrf-2.md) |
