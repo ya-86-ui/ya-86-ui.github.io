@@ -128,3 +128,6 @@ nav:
           - 10. js 输出（内联脚本字符串注入）: pk-xss-10.md
       - CSRF:
           - 1. CSRF（get）: pk-csrf-1.md
+          - 2. CSRF（post）: pk-csrf-2.md
+          - 2. CSRF（post）: pk-csrf-2.md
+          - 2. CSRF（post）: pk-csrf-2.md
