@@ -208,3 +208,9 @@
 | 1. CSRF（get） | CSRF | 待补 | [查看](pk-csrf-1.md) |
 | 2. CSRF（post） | CSRF | 待补 | [查看](pk-csrf-2.md) |
 | 3. CSRF（Token） | CSRF | 待补 | [查看](pk-csrf-3.md) |
+
+### SQL-Inject
+
+| 题目 | 方向 | 难度 | 链接 |
+| --- | --- | --- | --- |
+| 1. 数字型注入（POST） | SQL 注入 | 待补 | [查看](pk-sqli-1.md) |
