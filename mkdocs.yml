@@ -132,3 +132,4 @@ nav:
           - 3. CSRF（Token）: pk-csrf-3.md
       - SQL-Inject:
           - 1. 数字型注入（POST）: pk-sqli-1.md
+          - 2. 字符型注入（GET）: pk-sqli-2.md
