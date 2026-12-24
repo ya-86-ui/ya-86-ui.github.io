@@ -219,3 +219,4 @@
 | 4. XX型注入（GET） | SQL 注入 | 待补 | [查看](pk-sqli-4.md) |
 | 5. "insert/update" 注入（写操作 · 报错注入） | SQL 注入 | 待补 | [查看](pk-sqli-5.md) |
 | 6. "delete" 注入（写操作 · 报错注入） | SQL 注入 | 待补 | [查看](pk-sqli-6.md) |
+| 7. "http header" 注入（请求头 · INSERT 报错） | SQL 注入 | 待补 | [查看](pk-sqli-7.md) |
