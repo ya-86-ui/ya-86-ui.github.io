@@ -217,3 +217,4 @@
 | 2. 字符型注入（GET） | SQL 注入 | 待补 | [查看](pk-sqli-2.md) |
 | 3. 搜索型注入（GET） | SQL 注入 | 待补 | [查看](pk-sqli-3.md) |
 | 4. XX型注入（GET） | SQL 注入 | 待补 | [查看](pk-sqli-4.md) |
+| 5. "insert/update" 注入（写操作 · 报错注入） | SQL 注入 | 待补 | [查看](pk-sqli-5.md) |
