@@ -220,3 +220,4 @@
 | 5. "insert/update" 注入（写操作 · 报错注入） | SQL 注入 | 待补 | [查看](pk-sqli-5.md) |
 | 6. "delete" 注入（写操作 · 报错注入） | SQL 注入 | 待补 | [查看](pk-sqli-6.md) |
 | 7. "http header" 注入（请求头 · INSERT 报错） | SQL 注入 | 待补 | [查看](pk-sqli-7.md) |
+| 8. boolean 盲注（布尔盲注 · 脚本自动化） | SQL 注入 | 待补 | [查看](pk-sqli-8.md) |
