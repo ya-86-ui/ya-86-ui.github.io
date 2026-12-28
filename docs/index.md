@@ -222,3 +222,4 @@
 | 7. "http header" 注入（请求头 · INSERT 报错） | SQL 注入 | 待补 | [查看](pk-sqli-7.md) |
 | 8. boolean 盲注（布尔盲注 · 脚本自动化） | SQL 注入 | 待补 | [查看](pk-sqli-8.md) |
 | 9. 时间盲注（time-based blind） | SQL 注入 | 待补 | [查看](pk-sqli-9.md) |
+| 10. 宽字节注入（GBK 转义绕过） | SQL 注入 | 待补 | [查看](pk-sqli-10.md) |
