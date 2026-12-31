@@ -141,3 +141,5 @@ nav:
           - 8. boolean 盲注（布尔盲注 · 脚本自动化）: pk-sqli-8.md
           - 9. 时间盲注（time-based blind）: pk-sqli-9.md
           - 10. 宽字节注入（GBK 转义绕过）: pk-sqli-10.md
+      - RCE:
+          - 1. exec "ping"（命令注入）: pk-rce-1.md
