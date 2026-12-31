@@ -143,3 +143,4 @@ nav:
           - 10. 宽字节注入（GBK 转义绕过）: pk-sqli-10.md
       - RCE:
           - 1. exec "ping"（命令注入）: pk-rce-1.md
+          - 2. exec "eval"（代码注入）: pk-rce-2.md
