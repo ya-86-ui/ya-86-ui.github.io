@@ -57,7 +57,7 @@ whoami                ← 攻击者夹带的第二条命令
 | 分隔符 | Windows cmd | Linux shell | 含义 |
 | --- | --- | --- | --- |
 | `&` | 支持 | 不支持（是后台运行符） | 前后两条都执行 |
-| `\|` | 支持 | 支持 | 管道，后条也执行 |
+| <code>&#124;</code> | 支持 | 支持 | 管道，后条也执行 |
 | `;` | 不支持 | 支持 | 顺序执行 |
 | `&&` | 支持 | 支持 | 前条成功才执行后条 |
 
@@ -80,7 +80,7 @@ whoami                ← 攻击者夹带的第二条命令
 
 | 关卡 | 输入交给谁 | 典型 payload 特征 |
 | --- | --- | --- |
-| **exec "ping"（本关）** | 系统 shell | 需要命令分隔符 `&` / `\|` / `;` |
+| **exec "ping"（本关）** | 系统 shell | 需要命令分隔符 `&` / <code>&#124;</code> / `;` |
 | exec "eval" | PHP 解释器（`eval()`） | 直接写 PHP 语句，末尾要配平引号或加分号 |
 | SQL 注入 | 数据库 | 需要闭合引号、注释尾部落单符号 |
 
@@ -178,7 +178,7 @@ VMware Network Adapter VMnet8:
 | 1 | `127.0.0.1` | `TTL=128`，4 发 4 收 0% 丢失 | 基线正常，判定 Windows |
 | 2 | `127.0.0.1 & whoami` | 末尾多出 `laptop-pg4nvn6r\lenovo` | 注入成立（通关证据） |
 | 3 | `127.0.0.1 & dir` | 列出 `D:\phpstudy_pro\WWW\pikachu-master\vul\rce` 及 `rce.php` / `rce_eval.php` / `rce_ping.php` | 可枚举服务器文件 |
-| 4 | `127.0.0.1 \| ipconfig` | WLAN `192.168.94.185`、网关 `192.168.94.174`、VMnet1/VMnet8 网段 | 换分隔符亦通，内网信息泄露 |
+| 4 | <code>127.0.0.1 &#124; ipconfig</code> | WLAN `192.168.94.185`、网关 `192.168.94.174`、VMnet1/VMnet8 网段 | 换分隔符亦通，内网信息泄露 |
 
 ## 操作步骤
 
@@ -198,7 +198,7 @@ VMware Network Adapter VMnet8:
 
 | 现象 | 排查方向 |
 | --- | --- |
-| 回显整段变成 ping 的参数错误 | 分隔符与 OS 不匹配，Windows 换 `&` 或 `\|` |
+| 回显整段变成 ping 的参数错误 | 分隔符与 OS 不匹配，Windows 换 <code>&amp;</code> 或 <code>&#124;</code> |
 | 只有 ping 结果，没有多出内容 | 分隔符前后缺空格；或该符号被过滤 |
 | 用户名正常但 `dir` 无输出 | 命令名写错、路径无权限；先 `whoami` 再逐步换命令 |
 | 中文全是乱码 | GBK / UTF-8 编码不一致，不影响 ASCII 判读 |
@@ -243,21 +243,29 @@ VMware Network Adapter VMnet8:
 
 核心思想：让输入永远只是数据，不可能被解释成指令。
 
-1. **输入白名单校验（首选）**：功能只需要 IP，就只接受合法 IP。
+**修法 1：输入白名单校验（首选）**
 
-   ```php
-   $ip = $_POST['ipaddress'];
-   if (!filter_var($ip, FILTER_VALIDATE_IP)) {
-       die('非法输入：仅允许合法 IP 地址');
-   }
-   ```
+功能只需要 IP，就只接受合法 IP：
 
-   `&`、`|`、空格等一律无法通过校验，注入链路直接断掉。
+```php
+$ip = $_POST['ipaddress'];
+if (!filter_var($ip, FILTER_VALIDATE_IP)) {
+    die('非法输入：仅允许合法 IP 地址');
+}
+```
 
-2. **必须拼接命令时做参数转义**：`shell_exec('ping ' . escapeshellarg($ip));` —— `escapeshellarg` 把输入包成纯参数，内部特殊字符失去 shell 语义。
+`&`、`|`、空格等一律无法通过校验，注入链路直接断掉。
 
-3. **更彻底：不经过 shell**：用语言自带的网络库/扩展实现连通性探测，从根上消除"交给 shell 解释"这一步。
+**修法 2：必须拼接命令时做参数转义**
 
-4. **纵深防御**：Web 服务进程以最小权限运行（降低被注入后的危害上限）；生产环境用 `disable_functions` 禁用 `shell_exec` / `system`；报错与回显不外泄路径、配置等内部信息。
+`shell_exec('ping ' . escapeshellarg($ip));` —— `escapeshellarg` 把输入包成纯参数，内部特殊字符失去 shell 语义。
+
+**修法 3：更彻底，不经过 shell**
+
+用语言自带的网络库/扩展实现连通性探测，从根上消除"交给 shell 解释"这一步。
+
+**修法 4：纵深防御**
+
+Web 服务进程以最小权限运行（降低被注入后的危害上限）；生产环境用 `disable_functions` 禁用 `shell_exec` / `system`；报错与回显不外泄路径、配置等内部信息。
 
 - **Flag**：`________`
